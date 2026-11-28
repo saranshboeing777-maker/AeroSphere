@@ -1,69 +1,185 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AeroSphere | Your World of Aviation</title>
+<meta name="description" content="AeroSphere - Explore aircraft spotting, airlines and the fascinating world of aviation.">
+<title>AeroSphere | Explore Beyond the Skies</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: Arial, sans-serif;
   background: #071426;
-  color: white;
+  color: #ffffff;
 }
+
 header {
-  padding: 22px 8%;
-  background: #0c203a;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 22px 8%;
+  background: #0b1c32;
+  border-bottom: 1px solid #183957;
 }
-.logo { font-size: 27px; font-weight: bold; color: #48c6ff; }
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #43c6ff;
+}
+
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 20px;
+  margin-left: 22px;
+  font-size: 14px;
 }
+
+nav a:hover {
+  color: #43c6ff;
+}
+
 .hero {
-  padding: 100px 8%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  background: linear-gradient(90deg,#071426dd,#07142677),
-  url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600') center/cover;
+  padding: 50px 20px;
+  background:
+    linear-gradient(rgba(4,16,32,.72),rgba(4,16,32,.85)),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600")
+    center/cover;
 }
-.hero h1 { font-size: 52px; }
-.hero p { font-size: 19px; }
-.hero a {
-  display: inline-block;
-  background: #16a8e0;
-  padding: 13px 25px;
-  border-radius: 7px;
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #43c6ff;
+}
+
+.hero p {
+  font-size: 19px;
+  color: #d5e7f5;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background: #13a9e8;
   color: white;
+  padding: 14px 28px;
+  border-radius: 6px;
   text-decoration: none;
+  font-weight: bold;
 }
-section { padding: 45px 8%; }
+
+.btn:hover {
+  background: #0785bd;
+}
+
+section {
+  padding: 65px 8%;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #a9bfd2;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 22px;
 }
+
 .card {
   background: #102944;
-  padding: 22px;
+  padding: 28px;
+  border: 1px solid #1b4263;
   border-radius: 12px;
+  transition: .3s;
 }
-.card h3 { color: #48c6ff; }
-footer {
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #43c6ff;
+}
+
+.card .emoji {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: #43c6ff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c3d2df;
+  line-height: 1.7;
+}
+
+.about {
+  background: #0b1c32;
   text-align: center;
-  padding: 25px;
-  background: #0c203a;
-  color: #b8c9da;
+}
+
+.about p {
+  max-width: 750px;
+  margin: 20px auto 0;
+  color: #c3d2df;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 28px 15px;
+  text-align: center;
+  background: #06101f;
+  color: #9fb3c6;
+  font-size: 14px;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .hero {
+    min-height: 430px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">✈️ AeroSphere</div>
+  <div class="logo">✈ AeroSphere</div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#explore">Explore</a>
@@ -71,37 +187,64 @@ footer {
   </nav>
 </header>
 
+<main>
+
 <div class="hero" id="home">
-  <h1>Welcome to AeroSphere</h1>
+  <h1>Explore Beyond <span>the Skies.</span></h1>
   <p>Your World of Aviation Begins Here.</p>
-  <a href="#explore">Explore Aviation</a>
+  <a class="btn" href="#explore">Discover Aviation</a>
 </div>
 
 <section id="explore">
-  <h2>Explore the World of Aviation</h2>
+  <h2 class="section-title">Explore Aviation</h2>
+  <p class="section-subtitle">
+    Discover the incredible world of aircraft, airlines and aviation.
+  </p>
+
   <div class="cards">
+
     <div class="card">
-      <h3>✈️ Aircraft Spotting</h3>
-      <p>Discover aircraft, airlines and spotting experiences from around the world.</p>
+      <div class="emoji">✈️</div>
+      <h3>Aircraft Spotting</h3>
+      <p>Discover fascinating aircraft and explore the art of plane spotting.</p>
     </div>
+
     <div class="card">
-      <h3>🌍 Airlines</h3>
-      <p>Explore airlines, their fleets and fascinating aviation operations.</p>
+      <div class="emoji">🌍</div>
+      <h3>Airlines</h3>
+      <p>Explore airlines, their fleets and operations around the world.</p>
     </div>
+
     <div class="card">
-      <h3>🛫 Aviation News</h3>
-      <p>Stay curious about the latest developments in aviation.</p>
+      <div class="emoji">🛫</div>
+      <h3>Aviation News</h3>
+      <p>Stay curious about developments in the global aviation industry.</p>
     </div>
+
+    <div class="card">
+      <div class="emoji">📸</div>
+      <h3>Spotting Gallery</h3>
+      <p>A space to showcase aircraft photographs and spotting memories.</p>
+    </div>
+
   </div>
 </section>
 
-<section id="about">
-  <h2>About AeroSphere</h2>
-  <p>AeroSphere is a platform created for aviation enthusiasts, plane spotters and everyone fascinated by the world of flight.</p>
+<section class="about" id="about">
+  <h2 class="section-title">About AeroSphere</h2>
+  <p>
+    AeroSphere is a platform built for aviation enthusiasts,
+    aircraft spotters and everyone fascinated by the world of flight.
+    From aircraft photography to airline discoveries,
+    explore aviation from a new perspective.
+  </p>
 </section>
 
+</main>
+
 <footer>
-  ©️ 2026 AeroSphere | Explore Beyond the Skies
+  © 2026 AeroSphere | Explore Beyond the Skies ✈️
 </footer>
+
 </body>
 </html>
