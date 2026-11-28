@@ -216,9 +216,8 @@ async function loadNews() {
   newsContainer.innerHTML = "";
 
   try {
-    const proxy =
-      "https://api.allorigins.win/raw?url=" +
-      encodeURIComponent(RSS_URL);
+    const proxy = "https://proxy.cors.dev/" + RSS_URL;
+      
 
     const response = await fetch(proxy);
 
