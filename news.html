@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroSphere | Aviation News</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #07111f;
+  color: #eaf4ff;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 24px 6%;
+  background: #0c1c30;
+  border-bottom: 1px solid #183b57;
+}
+.logo {
+  color: #37d5ff;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+nav {
+  margin-top: 16px;
+}
+nav a {
+  color: #b9d4e9;
+  text-decoration: none;
+  margin-right: 18px;
+  font-size: 14px;
+}
+.hero {
+  padding: 35px 6%;
+}
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.hero p {
+  color: #91a9bf;
+}
+.status {
+  color: #48e0a1;
+  font-size: 13px;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  padding: 0 6% 25px;
+  flex-wrap: wrap;
+}
+input {
+  flex: 1;
+  min-width: 180px;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #29445e;
+  background: #102238;
+  color: white;
+}
+button {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #19bde9;
+  color: #06121e;
+  font-weight: bold;
+  cursor: pointer;
+}
+#news {
+  padding: 0 6% 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 18px;
+}
+.card {
+  background: #102238;
+  border: 1px solid #203b54;
+  border-radius: 12px;
+  padding: 20px;
+}
+.card h2 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.card p {
+  color: #a9bed1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.meta {
+  color: #54d8ff;
+  font-size: 12px;
+}
+.card a {
+  display: inline-block;
+  color: #44d8ff;
+  margin-top: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+#message {
+  padding: 10px 6% 25px;
+  color: #a9bed1;
+}
+footer {
+  padding: 25px 6%;
+  background: #0c1c30;
+  color: #829bb2;
+  font-size: 12px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AEROSPHERE ✈</div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="news.html">NEWS</a>
+    <a href="index.html">TRACKING</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="status">● AVIATION NEWS FEED</div>
+  <h1>Latest Aviation News</h1>
+  <p>Explore the latest developments from the global aviation industry.</p>
+</section>
+
+<div class="controls">
+  <input id="search" type="search"
+    placeholder="Search aviation news...">
+  <button onclick="loadNews()">↻ Refresh</button>
+</div>
+
+<div id="message">Loading latest aviation news...</div>
+<main id="news"></main>
+
+<footer>
+  <p>© 2026 AeroSphere | Aviation Beyond Boundaries</p>
+  <p>News content belongs to its respective publishers.
+  Headlines link to original articles.</p>
+</footer>
+
+<script>
+const RSS_URL = "https://simpleflying.com/feed/";
+
+const newsContainer = document.getElementById("news");
+const message = document.getElementById("message");
+const search = document.getElementById("search");
+
+let articles = [];
+
+function cleanText(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return (doc.body.textContent || "").trim();
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function getTag(item, name) {
+  return item.getElementsByTagName(name)[0]?.textContent?.trim() || "";
+}
+
+function renderNews() {
+  const query = search.value.toLowerCase();
+
+  const filtered = articles.filter(article =>
+    article.title.toLowerCase().includes(query) ||
+    article.description.toLowerCase().includes(query)
+  );
+
+  if (!filtered.length) {
+    newsContainer.innerHTML = "";
+    message.textContent = articles.length
+      ? "No matching articles found."
+      : "No news available.";
+    return;
+  }
+
+  message.textContent = filtered.length + " articles available";
+
+  newsContainer.innerHTML = filtered.map(article => `
+    <article class="card">
+      <div class="meta">AVIATION NEWS · ${escapeHTML(article.date)}</div>
+      <h2>${escapeHTML(article.title)}</h2>
+      <p>${escapeHTML(article.description.slice(0, 220))}</p>
+      <a href="${escapeHTML(article.link)}"
+         target="_blank" rel="noopener noreferrer">
+         Read Original Article →
+      </a>
+    </article>
+  `).join("");
+}
+
+async function loadNews() {
+  message.textContent = "Fetching latest news...";
+  newsContainer.innerHTML = "";
+
+  try {
+    const proxy =
+      "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent(RSS_URL);
+
+    const response = await fetch(proxy);
+
+    if (!response.ok) {
+      throw new Error("Feed request failed");
+    }
+
+    const xmlText = await response.text();
+    const xml = new DOMParser().parseFromString(
+      xmlText, "text/xml"
+    );
+
+    if (xml.querySelector("parsererror")) {
+      throw new Error("Invalid RSS feed");
+    }
+
+    articles = Array.from(xml.querySelectorAll("item"))
+      .map(item => {
+        const dateText = getTag(item, "pubDate");
+        const date = dateText
+          ? new Date(dateText).toLocaleDateString()
+          : "Latest";
+
+        return {
+          title: getTag(item, "title"),
+          link: getTag(item, "link"),
+          description: cleanText(getTag(item, "description")),
+          date
+        };
+      })
+      .filter(article => article.title && article.link);
+
+    renderNews();
+
+  } catch (error) {
+    message.textContent =
+      "News could not load. Please try Refresh later.";
+    console.error(error);
+  }
+}
+
+search.addEventListener("input", renderNews);
+
+loadNews();
+setInterval(loadNews, 10 * 60 * 1000);
+</script>
+
+</body>
+</html>
